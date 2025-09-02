@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia Ambiental de Nechí - Línea de Tiempo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2c5530 0%, #6b8e23 50%, #8fbc8f 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header h1 {
+            color: #2c5530;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 100%;
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+        
+        .timeline {
+            display: flex;
+            align-items: center;
+            min-width: 3000px;
+            position: relative;
+            padding: 40px 0;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            width: 4800px;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #8b4513, #daa520, #228b22);
+            border-radius: 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin: 0 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .timeline-point {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #daa520;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .timeline-point.major {
+            width: 30px;
+            height: 30px;
+            background: #dc143c;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(220, 20, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0); }
+        }
+        
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            width: 220px;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .timeline-content.above {
+            margin-top: -200px;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #2c5530;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .timeline-event {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #444;
+            text-align: center;
+        }
+        
+        .timeline-category {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        
+        .category-indigenous {
+            background: #8b4513;
+            color: white;
+        }
+        
+        .category-colonial {
+            background: #daa520;
+            color: white;
+        }
+        
+        .category-mining {
+            background: #dc143c;
+            color: white;
+        }
+        
+        .category-modern {
+            background: #228b22;
+            color: white;
+        }
+        
+        .legend {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .legend h3 {
+            color: #2c5530;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .legend-items {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Historia Ambiental del Municipio de Nechí</h1>
+        <p>"Del Oro Puro de los Nutabes al Desafío Ambiental Contemporáneo"</p>
+        <p><strong>Bajo Cauca Antioqueño - Desde los Orígenes hasta 2025</strong></p>
+    </div>
+    
+    <div class="timeline-container">
+        <div class="timeline">
+            <div class="timeline-line"></div>
+            
+            <!-- Era Precolombina -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Siglo XV</div>
+                    <div class="timeline-event">Territorio Nutabe: Los indígenas Nutabes habitan las tierras del Bajo Cauca. "Nechí" significa "oro puro" en lengua catía.</div>
+                    <span class="timeline-category category-indigenous">Era Indígena</span>
+                </div>
+            </div>
+            
+            <!-- Conquista -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content above">
+                    <div class="timeline-year">1636</div>
+                    <div class="timeline-event">Fundación de Nechí por Fernando Lozano Infante y Paniagua. Caserío de nativos y esclavos cimarrones.</div>
+                    <span class="timeline-category category-colonial">Época Colonial</span>
+                </div>
+            </div>
+            
+            <!-- Periodo Colonial -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1680</div>
+                    <div class="timeline-event">Construcción de la primera capilla. Establecimiento formal del poblado colonial.</div>
+                    <span class="timeline-category category-colonial">Época Colonial</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content above">
+                    <div class="timeline-year">1765</div>
+                    <div class="timeline-event">Construcción de capilla de paja. Consolidación del asentamiento religioso.</div>
+                    <span class="timeline-category category-colonial">Época Colonial</span>
+                </div>
+            </div>
+            
+            <!-- Independencia -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1815-1820</div>
+                    <div class="timeline-event">Guerras de Independencia. Batallas entre patriotas y realistas en territorio nechiseño.</div>
+                    <span class="timeline-category category-colonial">Independencia</span>
+                </div>
+            </div>
+            
+            <!-- Siglo XIX -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content above">
+                    <div class="timeline-year">1836</div>
+                    <div class="timeline-event">Disolución del Resguardo Indígena de San Pedro de Sabanalarga. Aculturación de los Nutabes.</div>
+                    <span class="timeline-category category-colonial">República</span>
+                </div>
+            </div>
+            
+            <!-- Era Minera Temprana -->
+            <div class="timeline-item">
+                <div class="timeline-point major"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1900-1920</div>
+                    <div class="timeline-event">Inicio de la navegación comercial por el río Nechí. Embarcaciones de gran porte transportan oro y mercancías.</div>
+                    <span class="timeline-category category-mining">Era Minera</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point major"></div>
+                <div class="timeline-content above">
+                    <div class="timeline-year">1909</div>
+                    <div class="timeline-event">Fundación de "The Pato Mines Company" en Estados Unidos. Inicio de la minería industrial en el Bajo Cauca.</div>
+                    <span class="timeline-category category-mining">Era Minera</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point major"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1930-1940</div>
+                    <div class="timeline-event">Pato Consolidated Gold Dredging opera 5 dragas. El río Nechí navegable con barcos de 1.500 toneladas.</div>
+                    <span class="timeline-category category-mining">Era Minera</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point major"></div>
+                <div class="timeline-content above">
+                    <div class="timeline-year">1940</div>
+                    <div class="timeline-event">Informe oficial documenta destrucción del cauce navegable del Nechí por explotación aurífera de la Pato.</div>
+                    <span class="timeline-category category-mining">Era Minera</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point major"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1950-1951</div>
+                    <div class="timeline-event">Demolición de campamentos de Pato. Destrucción de infraestructura: calles, alcantarillado, acueducto y aeropuerto.</div>
+                    <span class="timeline-category category-mining">Era Minera</span>
+                </div>
+            </div>
+            
+            <!-- Era Moderna -->
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content above">
+                    <div class="timeline-year">1977</div>
+                    <div class="timeline-event">Informe "Los piratas del oro" documenta devastación ambiental. Río sin peces, solo lodo y contaminación.</div>
+                    <span class="timeline-category category-mining">Crisis Ambiental</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point major"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1982</div>
+                    <div class="timeline-event">Erección oficial como municipio mediante Ordenanza 1 de 1981. Separación de Caucasia y El Bagre.</div>
+                    <span class="timeline-category category-modern">Municipalización</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="timeline-content above">
+                    <div class="timeline-year">1990-2000</div>
+                    <div class="timeline-event">Expansión de la minería informal. Aparición de 1.200 entables mineros en el Bajo Cauca.</div>
+                    <span class="timeline-category category-mining">Minería Informal</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point major"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2005</div>
+                    <div class="timeline-event">Llegada de maquinaria brasileña (dragas). Intensificación de la gran minería con tecnología de Serra Pelada.</div>
+                    <span class="timeline-category category-mining">Gran Minería</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point major"></div>
+                <div class="timeline-content above">
+                    <div class="timeline-year">2018</div>
+                    <div class="timeline-event">Derrame de Mineros S.A. Contaminación masiva del río Cauca. Crisis ambiental en el Bajo Cauca.</div>
+                    <span class="timeline-category category-mining">Desastre Ambiental</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-point major"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2020-2025</div>
+                    <div class="timeline-event">Río Nechí convertido en hilos de agua y bancos de arena. Pérdida total de navegabilidad y biodiversidad acuática.</div>
+                    <span class="timeline-category category-mining">Crisis Actual</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="legend">
+        <h3>Categorías Históricas</h3>
+        <div class="legend-items">
+            <div class="legend-item">
+                <div class="legend-color category-indigenous"></div>
+                <span>Era Indígena</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-colonial"></div>
+                <span>Época Colonial</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-mining"></div>
+                <span>Era Minera</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color category-modern"></div>
+                <span>Época Moderna</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactividad para mostrar más detalles
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const content = this.querySelector('.timeline-content');
+                content.style.transform = content.style.transform === 'scale(1.1)' ? 'scale(1)' : 'scale(1.1)';
+                content.style.zIndex = content.style.zIndex === '10' ? '1' : '10';
+            });
+        });
+    </script>
+</body>
+</html>
